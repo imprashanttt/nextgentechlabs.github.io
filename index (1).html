@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NextGen Tech Labs — Industry Trainers for Colleges</title>
+  <meta name="description" content="We connect colleges and schools with industry-verified trainers for skill-based workshops across Gujarat. Cybersecurity, AI, Python, Data Analytics and more."/>
+  <meta property="og:title" content="NextGen Tech Labs"/>
+  <meta property="og:description" content="Industry trainers for colleges across Gujarat. Real skills. Real professionals."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #05080f;
+      --bg2: #090d18;
+      --surface: #0e1425;
+      --surface2: #131a2e;
+      --border: rgba(99,179,255,0.12);
+      --accent: #3b8bff;
+      --accent2: #00e5ff;
+      --accent3: #7c3aed;
+      --text: #e8edf8;
+      --muted: #7a8aab;
+      --highlight: #ffffff;
+      --grad1: linear-gradient(135deg, #3b8bff 0%, #00e5ff 100%);
+      --grad2: linear-gradient(135deg, #7c3aed 0%, #3b8bff 100%);
+      --glow: 0 0 40px rgba(59,139,255,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NOISE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 5%;
+      background: rgba(5,8,15,0.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.25rem;
+      color: var(--highlight);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { 
+      background: var(--grad1); 
+      -webkit-background-clip: text; 
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent2); }
+
+    .nav-cta {
+      background: var(--grad1);
+      color: #fff !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      font-size: 0.875rem !important;
+    }
+
+    .hamburger { display: none; cursor: pointer; color: var(--text); font-size: 1.3rem; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 5% 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,139,255,0.15) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .hero-glow2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 70%);
+      top: 30%; right: 10%;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(59,139,255,0.1);
+      border: 1px solid rgba(59,139,255,0.3);
+      border-radius: 100px;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem; color: var(--accent2);
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge::before { content: '●'; color: #00e5ff; font-size: 0.6rem; animation: pulse 2s infinite; }
+
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    h1 .line2 {
+      background: var(--grad1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+      font-weight: 300;
+    }
+
+    .hero-btns {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--grad1);
+      color: #fff; text-decoration: none;
+      padding: 0.85rem 2rem; border-radius: 8px;
+      font-weight: 600; font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(59,139,255,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(59,139,255,0.45); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1px solid var(--border);
+      color: var(--text); text-decoration: none;
+      padding: 0.85rem 2rem; border-radius: 8px;
+      font-weight: 500; font-size: 0.95rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); background: rgba(59,139,255,0.08); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
+      margin-top: 4rem;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem; font-weight: 800;
+      background: var(--grad1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* SECTION BASE */
+    section { padding: 6rem 5%; position: relative; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem; color: var(--accent2);
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800; letter-spacing: -1px;
+      margin-bottom: 1rem;
+    }
+    h2 .grad { 
+      background: var(--grad1); 
+      -webkit-background-clip: text; 
+      -webkit-text-fill-color: transparent; 
+      background-clip: text; 
+    }
+
+    .section-sub {
+      color: var(--muted); max-width: 560px;
+      margin-bottom: 3rem; font-weight: 300;
+    }
+
+    /* HOW IT WORKS */
+    #how { background: var(--bg2); }
+
+    .steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 1.5rem;
+    }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      position: relative;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .step:hover { transform: translateY(-4px); border-color: rgba(59,139,255,0.4); }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem; color: var(--accent);
+      letter-spacing: 2px; margin-bottom: 1rem;
+    }
+    .step-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, rgba(59,139,255,0.2), rgba(0,229,255,0.1));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 1.2rem;
+      border: 1px solid rgba(59,139,255,0.2);
+    }
+    .step h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem; font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .step p { color: var(--muted); font-size: 0.9rem; }
+
+    /* SERVICES */
+    #services { background: var(--bg); }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--glow);
+      border-color: rgba(59,139,255,0.4);
+    }
+
+    .service-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.5rem;
+    }
+    .icon-cyber { background: linear-gradient(135deg, rgba(239,68,68,0.2), rgba(124,58,237,0.2)); border: 1px solid rgba(239,68,68,0.3); }
+    .icon-ai    { background: linear-gradient(135deg, rgba(59,139,255,0.2), rgba(0,229,255,0.15)); border: 1px solid rgba(59,139,255,0.3); }
+    .icon-data  { background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(59,139,255,0.15)); border: 1px solid rgba(16,185,129,0.3); }
+    .icon-web   { background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(239,68,68,0.1)); border: 1px solid rgba(245,158,11,0.3); }
+    .icon-dm    { background: linear-gradient(135deg, rgba(236,72,153,0.2), rgba(124,58,237,0.15)); border: 1px solid rgba(236,72,153,0.3); }
+    .icon-soft  { background: linear-gradient(135deg, rgba(0,229,255,0.15), rgba(16,185,129,0.15)); border: 1px solid rgba(0,229,255,0.3); }
+
+    .service-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .service-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.2rem; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      background: rgba(59,139,255,0.1);
+      border: 1px solid rgba(59,139,255,0.2);
+      color: var(--accent2);
+    }
+
+    /* WHY US */
+    #why { background: var(--bg2); }
+
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+
+    .why-visual {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .why-visual::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,139,255,0.2) 0%, transparent 70%);
+    }
+
+    .metric-row {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .metric-row:last-child { border-bottom: none; }
+    .metric-icon { font-size: 1.3rem; width: 40px; text-align: center; }
+    .metric-text { flex: 1; }
+    .metric-text strong {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem; font-weight: 800;
+      background: var(--grad1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .metric-text span { display: block; font-size: 0.8rem; color: var(--muted); }
+
+    .why-points { list-style: none; }
+    .why-points li {
+      display: flex; gap: 1rem; padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    .why-points li:last-child { border-bottom: none; }
+    .why-points .check {
+      width: 24px; height: 24px; flex-shrink: 0;
+      background: rgba(0,229,255,0.1);
+      border: 1px solid rgba(0,229,255,0.3);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; color: var(--accent2);
+      margin-top: 2px;
+    }
+
+    /* ABOUT / TRAINER */
+    #trainer { background: var(--bg); }
+
+    .trainer-card {
+      display: grid; grid-template-columns: auto 1fr;
+      gap: 2.5rem; align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      max-width: 800px;
+    }
+
+    .trainer-avatar {
+      width: 120px; height: 120px;
+      border-radius: 20px;
+      background: var(--grad2);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 2.5rem; font-weight: 800;
+      color: white;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .trainer-avatar::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+    }
+
+    .trainer-info h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem; font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+    .trainer-role {
+      color: var(--accent2);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem; margin-bottom: 1rem;
+    }
+    .trainer-info p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.2rem; }
+
+    .trainer-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .trainer-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--muted); text-decoration: none;
+      font-size: 0.8rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .trainer-link:hover { border-color: var(--accent); color: var(--accent2); }
+
+    /* CONTACT */
+    #contact { background: var(--bg2); }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+
+    .contact-info h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem; font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .contact-info p { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      text-decoration: none; color: var(--text);
+      transition: border-color 0.2s;
+    }
+    .contact-item:hover { border-color: var(--accent); }
+    .contact-item .ci-icon {
+      width: 40px; height: 40px;
+      background: rgba(59,139,255,0.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent2); flex-shrink: 0;
+    }
+    .contact-item span { font-size: 0.9rem; }
+    .contact-item small { display: block; color: var(--muted); font-size: 0.75rem; }
+
+    /* FORM */
+    .contact-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+    }
+    .contact-form h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block; font-size: 0.8rem;
+      color: var(--muted); margin-bottom: 0.4rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--accent); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select option { background: var(--bg); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--grad1);
+      color: white; border: none;
+      padding: 0.9rem;
+      border-radius: 8px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 0.95rem;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      margin-top: 0.5rem;
+    }
+    .btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .form-success {
+      display: none;
+      text-align: center; padding: 2rem;
+      color: var(--accent2);
+    }
+    .form-success i { font-size: 2.5rem; margin-bottom: 1rem; }
+
+    /* FOOTER */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 3rem 5% 2rem;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-brand .nav-logo { font-size: 1.1rem; }
+    .footer-brand p { color: var(--muted); font-size: 0.85rem; margin-top: 0.3rem; }
+    .footer-links { display: flex; gap: 2rem; list-style: none; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent2); }
+    .footer-bottom {
+      max-width: 1100px; margin: 2rem auto 0;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { color: var(--muted); font-size: 0.8rem; }
+    .footer-socials { display: flex; gap: 0.75rem; }
+    .footer-socials a {
+      width: 34px; height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); text-decoration: none; font-size: 0.85rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .footer-socials a:hover { border-color: var(--accent); color: var(--accent2); }
+
+    /* MOBILE NAV */
+    .mobile-menu {
+      display: none;
+      position: fixed; inset: 0; z-index: 99;
+      background: rgba(5,8,15,0.97);
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--text); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--accent2); }
+    .mobile-close {
+      position: absolute; top: 1.5rem; right: 5%;
+      background: none; border: none;
+      color: var(--text); font-size: 1.4rem; cursor: pointer;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .why-grid,
+      .contact-grid { grid-template-columns: 1fr; }
+      .trainer-card { grid-template-columns: 1fr; text-align: center; }
+      .trainer-avatar { margin: 0 auto; }
+      .trainer-links { justify-content: center; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      h1 { letter-spacing: -1px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMobile()"><i class="fa fa-times"></i></button>
+  <a href="#how" onclick="closeMobile()">How It Works</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#why" onclick="closeMobile()">Why Us</a>
+  <a href="#trainer" onclick="closeMobile()">About</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">NextGen<span>Tech Labs</span></a>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#trainer">About</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Workshop →</a></li>
+  </ul>
+  <div class="hamburger" onclick="openMobile()"><i class="fa fa-bars"></i></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-badge">🚀 Now onboarding colleges in Gujarat</div>
+  <h1>
+    Industry Experts.<br/>
+    <span class="line2">In Your Classrooms.</span>
+  </h1>
+  <p class="hero-sub">
+    We connect colleges and schools across Gujarat with verified industry professionals 
+    who conduct hands-on skill workshops — from Cybersecurity to AI to Data Analytics.
+  </p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary"><i class="fa fa-calendar"></i> Book a Free Demo</a>
+    <a href="#services" class="btn-outline"><i class="fa fa-layer-group"></i> View Topics</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">100+</div>
+      <div class="stat-label">Students Trained</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Workshop Topics</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">Gujarat</div>
+      <div class="stat-label">Based & Expanding</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">Free</div>
+      <div class="stat-label">First Demo Session</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="section-tag reveal">// PROCESS</div>
+    <h2 class="reveal">How It <span class="grad">Works</span></h2>
+    <p class="section-sub reveal">Three simple steps from inquiry to workshop delivery — we handle everything in between.</p>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01 / CONNECT</div>
+        <div class="step-icon">📋</div>
+        <h3>You Share Your Need</h3>
+        <p>Tell us your batch size, preferred topic, and available dates. Takes less than 5 minutes.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02 / MATCH</div>
+        <div class="step-icon">🎯</div>
+        <h3>We Match the Right Trainer</h3>
+        <p>We select an industry expert with hands-on experience relevant to your students' needs.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03 / DELIVER</div>
+        <div class="step-icon">⚡</div>
+        <h3>Workshop at Your Campus</h3>
+        <p>The trainer arrives, conducts a hands-on session, and we provide a post-session feedback report.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04 / GROW</div>
+        <div class="step-icon">📈</div>
+        <h3>Build a Lasting Partnership</h3>
+        <p>Colleges on retainer plans get regular sessions, NAAC-aligned reports, and priority trainer access.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-tag reveal">// WORKSHOP TOPICS</div>
+    <h2 class="reveal">What We <span class="grad">Teach</span></h2>
+    <p class="section-sub reveal">Every workshop is delivered by a working professional — not just an academic. Real tools, real scenarios.</p>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="service-icon icon-cyber">🛡️</div>
+        <h3>Cybersecurity & Ethical Hacking</h3>
+        <p>Hands-on sessions covering web app security, VAPT fundamentals, penetration testing tools, and real-world attack scenarios.</p>
+        <div class="tags">
+          <span class="tag">Burp Suite</span>
+          <span class="tag">Nmap</span>
+          <span class="tag">Metasploit</span>
+          <span class="tag">OWASP Top 10</span>
+          <span class="tag">SOC Basics</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon icon-ai">🤖</div>
+        <h3>AI & Machine Learning</h3>
+        <p>Introductory to intermediate sessions on Python-based ML, model building, and real AI applications in industry.</p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">TensorFlow</span>
+          <span class="tag">Prompt Engineering</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon icon-data">📊</div>
+        <h3>Data Analytics & Visualization</h3>
+        <p>From raw data to insight — students learn to analyse, visualise, and present data like industry analysts do.</p>
+        <div class="tags">
+          <span class="tag">Excel</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Tableau</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon icon-web">💻</div>
+        <h3>Web Development Bootcamp</h3>
+        <p>Full-stack fundamentals with practical build sessions — students leave with a working project and real GitHub commits.</p>
+        <div class="tags">
+          <span class="tag">HTML/CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">React</span>
+          <span class="tag">Django</span>
+          <span class="tag">GitHub</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon icon-dm">📣</div>
+        <h3>Digital Marketing</h3>
+        <p>Practical sessions on SEO, social media strategy, Google Ads, and analytics — skills companies hire for directly.</p>
+        <div class="tags">
+          <span class="tag">SEO</span>
+          <span class="tag">Google Ads</span>
+          <span class="tag">Meta Ads</span>
+          <span class="tag">Analytics</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon icon-soft">🗣️</div>
+        <h3>Soft Skills & Placement Prep</h3>
+        <p>Communication, aptitude, group discussion, and mock interview sessions designed to boost placement performance.</p>
+        <div class="tags">
+          <span class="tag">GD Preparation</span>
+          <span class="tag">Resume Building</span>
+          <span class="tag">Mock Interviews</span>
+          <span class="tag">Communication</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <div class="section-tag reveal">// WHY NEXTGEN</div>
+    <h2 class="reveal">What Makes Us <span class="grad">Different</span></h2>
+    <p class="section-sub reveal">We are not a traditional training company. Every trainer is a working professional with current, real-world experience.</p>
+    <div class="why-grid">
+      <div class="why-visual reveal">
+        <div class="metric-row">
+          <div class="metric-icon">🎓</div>
+          <div class="metric-text">
+            <strong>100+</strong>
+            <span>Students trained in cybersecurity alone</span>
+          </div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-icon">🏛️</div>
+          <div class="metric-text">
+            <strong>C-DAC</strong>
+            <span>Government R&D experience behind our trainers</span>
+          </div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-icon">📈</div>
+          <div class="metric-text">
+            <strong>NAAC</strong>
+            <span>Workshop reports aligned with NAAC criteria</span>
+          </div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-icon">⚡</div>
+          <div class="metric-text">
+            <strong>48 hrs</strong>
+            <span>Average time from inquiry to confirmed booking</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <ul class="why-points">
+          <li>
+            <div class="check"><i class="fa fa-check"></i></div>
+            <div><strong>Industry professionals, not just academics</strong> — our trainers have worked at companies like C-DAC, NIIT Foundation, and startups across India.</div>
+          </li>
+          <li>
+            <div class="check"><i class="fa fa-check"></i></div>
+            <div><strong>Zero effort from your college</strong> — we handle trainer logistics, session materials, and post-session reports. You just provide the batch and date.</div>
+          </li>
+          <li>
+            <div class="check"><i class="fa fa-check"></i></div>
+            <div><strong>NAAC-aligned documentation</strong> — every workshop includes a professional feedback report you can use for your NAAC audit files.</div>
+          </li>
+          <li>
+            <div class="check"><i class="fa fa-check"></i></div>
+            <div><strong>First demo session at zero cost</strong> — no commitment needed. Let your students experience it before you decide on a contract.</div>
+          </li>
+          <li>
+            <div class="check"><i class="fa fa-check"></i></div>
+            <div><strong>Flexible scheduling</strong> — weekdays, weekends, or integrated into your academic calendar. We work around your timetable.</div>
+          </li>
+          <li>
+            <div class="check"><i class="fa fa-check"></i></div>
+            <div><strong>Affordable retainer plans</strong> — starting at ₹50,000/year for annual college partners, covering multiple workshops and topics.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER / TRAINER -->
+<section id="trainer">
+  <div class="container">
+    <div class="section-tag reveal">// FOUNDER & LEAD TRAINER</div>
+    <h2 class="reveal">Built by Someone <span class="grad">From the Field</span></h2>
+    <p class="section-sub reveal">NextGen Tech Labs is founded by a cybersecurity professional who has trained students at government and private institutions — and knows exactly what colleges need.</p>
+    <div class="trainer-card reveal">
+      <div class="trainer-avatar">PM</div>
+      <div class="trainer-info">
+        <h3>Prashant Mishra</h3>
+        <div class="trainer-role">Founder · Cybersecurity Trainer · CEH v13 (In Progress)</div>
+        <p>
+          Cybersecurity professional with hands-on experience at C-DAC (Govt. of India, MeitY) and NIIT Foundation. 
+          Has delivered cybersecurity training to 100+ students covering ethical hacking, VAPT, SOC fundamentals, 
+          and web security. Formerly Visiting Faculty in Cryptography & Network Security at SSCBS, University of Delhi.
+        </p>
+        <div class="trainer-links">
+          <a href="https://linkedin.com/in/imprashantt" target="_blank" rel="noopener" class="trainer-link">
+            <i class="fab fa-linkedin"></i> LinkedIn
+          </a>
+          <a href="https://medium.com/@impyhacker" target="_blank" rel="noopener" class="trainer-link">
+            <i class="fab fa-medium"></i> Security Write-ups
+          </a>
+          <a href="mailto:prashant.builds@gmail.com" class="trainer-link">
+            <i class="fa fa-envelope"></i> Email
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-tag reveal">// GET IN TOUCH</div>
+    <h2 class="reveal">Book a <span class="grad">Free Demo</span></h2>
+    <p class="section-sub reveal">Ready to bring industry skills to your students? Fill in the form — we'll get back within 24 hours to confirm your free demo session.</p>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info reveal">
+          <h3>Talk to Us Directly</h3>
+          <p>Prefer a call or WhatsApp? Reach out anytime between 10am–6pm.</p>
+        </div>
+        <a href="tel:+918511565780" class="contact-item reveal">
+          <div class="ci-icon"><i class="fa fa-phone"></i></div>
+          <div>
+            <span>+91 85115 65780</span>
+            <small>Call or WhatsApp</small>
+          </div>
+        </a>
+        <a href="mailto:prashant.builds@gmail.com" class="contact-item reveal">
+          <div class="ci-icon"><i class="fa fa-envelope"></i></div>
+          <div>
+            <span>prashant.builds@gmail.com</span>
+            <small>Email us anytime</small>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/imprashantt" target="_blank" class="contact-item reveal">
+          <div class="ci-icon"><i class="fab fa-linkedin"></i></div>
+          <div>
+            <span>linkedin.com/in/imprashantt</span>
+            <small>Connect professionally</small>
+          </div>
+        </a>
+        <a href="https://medium.com/@impyhacker" target="_blank" class="contact-item reveal">
+          <div class="ci-icon"><i class="fab fa-medium"></i></div>
+          <div>
+            <span>medium.com/@impyhacker</span>
+            <small>Security write-ups & research</small>
+          </div>
+        </a>
+        <div class="contact-item reveal" style="cursor:default;">
+          <div class="ci-icon"><i class="fa fa-map-marker-alt"></i></div>
+          <div>
+            <span>Surat, Gujarat</span>
+            <small>Serving colleges across Gujarat</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal">
+        <h3>📋 Request a Workshop</h3>
+        <div id="contactFormWrap">
+          <div class="form-row">
+            <div class="form-group">
+              <label>YOUR NAME *</label>
+              <input type="text" id="fname" placeholder="Dr. / Prof. Name" />
+            </div>
+            <div class="form-group">
+              <label>DESIGNATION *</label>
+              <input type="text" id="fdesig" placeholder="Principal / T&P Officer" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>INSTITUTION NAME *</label>
+            <input type="text" id="finst" placeholder="XYZ Engineering College" />
+          </div>
+          <div class="form-group">
+            <label>PHONE / WHATSAPP *</label>
+            <input type="tel" id="fphone" placeholder="+91 XXXXX XXXXX" />
+          </div>
+          <div class="form-group">
+            <label>TOPIC OF INTEREST *</label>
+            <select id="ftopic">
+              <option value="">-- Select a topic --</option>
+              <option>Cybersecurity & Ethical Hacking</option>
+              <option>AI & Machine Learning</option>
+              <option>Data Analytics & Visualization</option>
+              <option>Web Development Bootcamp</option>
+              <option>Digital Marketing</option>
+              <option>Soft Skills & Placement Prep</option>
+              <option>Multiple Topics / Annual Plan</option>
+              <option>Not sure — need guidance</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>BATCH SIZE</label>
+              <input type="text" id="fbatch" placeholder="e.g. 60 students" />
+            </div>
+            <div class="form-group">
+              <label>PREFERRED DATE</label>
+              <input type="date" id="fdate" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>ANYTHING ELSE?</label>
+            <textarea id="fmsg" placeholder="Tell us anything specific about your requirement..."></textarea>
+          </div>
+          <button class="btn-submit" onclick="handleSubmit()">Send Request — It's Free →</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <i class="fa fa-check-circle" style="color:var(--accent2)"></i>
+          <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem;">Request Sent!</h3>
+          <p style="color:var(--muted);font-size:0.9rem;">Thank you! Prashant will contact you within 24 hours on WhatsApp to confirm your free demo session.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#hero">NextGen<span>Tech Labs</span></a>
+      <p>Industry trainers for colleges across Gujarat.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#services">Topics</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 NextGen Tech Labs. Founded by Prashant Mishra, Surat, Gujarat.</p>
+    <div class="footer-socials">
+      <a href="https://linkedin.com/in/imprashantt" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://medium.com/@impyhacker" target="_blank" title="Medium"><i class="fab fa-medium-m"></i></a>
+      <a href="mailto:prashant.builds@gmail.com" title="Email"><i class="fa fa-envelope"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  function openMobile() { document.getElementById('mobileMenu').classList.add('open'); }
+  function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav active highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current ? 'var(--accent2)' : '';
+    });
+  });
+
+  // Form submit — WhatsApp + show success
+  function handleSubmit() {
+    const name    = document.getElementById('fname').value.trim();
+    const desig   = document.getElementById('fdesig').value.trim();
+    const inst    = document.getElementById('finst').value.trim();
+    const phone   = document.getElementById('fphone').value.trim();
+    const topic   = document.getElementById('ftopic').value;
+    const batch   = document.getElementById('fbatch').value.trim();
+    const date    = document.getElementById('fdate').value;
+    const msg     = document.getElementById('fmsg').value.trim();
+
+    if (!name || !inst || !phone || !topic) {
+      alert('Please fill in Name, Institution, Phone, and Topic to continue.');
+      return;
+    }
+
+    const wa = `Hello Prashant! I'm interested in a workshop from NextGen Tech Labs.
+
+*Name:* ${name} (${desig || 'N/A'})
+*Institution:* ${inst}
+*Phone:* ${phone}
+*Topic:* ${topic}
+*Batch Size:* ${batch || 'Not specified'}
+*Preferred Date:* ${date || 'Flexible'}
+*Additional Info:* ${msg || 'None'}
+
+Please confirm availability for a free demo session.`;
+
+    const waUrl = 'https://wa.me/918511565780?text=' + encodeURIComponent(wa);
+    window.open(waUrl, '_blank');
+
+    document.getElementById('contactFormWrap').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+
+  // Smooth active nav link style
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
